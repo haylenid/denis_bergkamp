@@ -122,12 +122,12 @@
   /* PERJALANAN (timeline) */
   .timeline{ display:flex; flex-direction:column; }
   .tl-item{
-    display:grid; grid-template-columns:52px 380px 1fr; gap:36px;
-    padding:48px 0; border-bottom:1px solid var(--line); align-items:start;
+    display:grid; grid-template-columns:42px 280px 1fr; gap:28px;
+    padding:28px 0; border-bottom:1px solid var(--line); align-items:center;
   }
-  .tl-num{ font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:15px; color:var(--dim); padding-top:4px; }
+  .tl-num{ font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:13px; color:var(--dim); }
   .tl-photo{
-    position:relative; width:100%; aspect-ratio:5/4; border-radius:16px; overflow:hidden;
+    position:relative; width:100%; aspect-ratio:16/10; border-radius:12px; overflow:hidden;
     background:linear-gradient(160deg, #1c1f22, #0d0e10); border:1px solid rgba(238,235,227,0.16);
   }
   .tl-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
@@ -137,15 +137,94 @@
   }
   .tl-year-big{
     font-family:Arial, Helvetica, sans-serif; font-weight:700; color:var(--white);
-    font-size:clamp(32px, 4vw, 44px); line-height:1; margin-bottom:12px;
+    font-size:clamp(28px, 3.2vw, 38px); line-height:1; margin-bottom:8px;
   }
-  .tl-title{ font-size:clamp(20px, 2.4vw, 26px); margin-bottom:10px; }
-  .tl-desc{ color:var(--dim); font-size:15.5px; line-height:1.65; max-width:560px; }
+  .tl-title{ font-size:clamp(18px, 2vw, 22px); margin-bottom:7px; }
+  .tl-desc{ color:var(--dim); font-size:14px; line-height:1.55; max-width:560px; }
+
+  .timeline-modal{
+    position:fixed; inset:0; z-index:1000;
+    display:none; align-items:center; justify-content:center;
+    padding:24px; background:rgba(0,0,0,.78);
+  }
+  .timeline-modal.open{ display:flex; }
+  .timeline-modal-box{
+    position:relative; width:min(760px, 100%);
+    background:var(--ink-2); border:1px solid var(--line);
+    border-radius:18px; overflow:hidden;
+  }
+  .timeline-modal-close{
+    position:absolute; top:14px; right:14px; z-index:3;
+    width:38px; height:38px; border:1px solid var(--line);
+    border-radius:50%; background:rgba(11,12,13,.7);
+    color:var(--paper); cursor:pointer; font-size:22px;
+  }
+  .timeline-modal-track{
+    display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
+    cursor:grab; scrollbar-width:none;
+  }
+  .timeline-modal-track::-webkit-scrollbar{ display:none; }
+  .timeline-modal-track.dragging{ cursor:grabbing; scroll-snap-type:none; }
+  .timeline-modal-slide{
+    flex:0 0 100%; min-width:100%; scroll-snap-align:start;
+  }
+  .timeline-modal-photo{ width:100%; height:330px; object-fit:cover; display:block; background:var(--ink); }
+  .timeline-modal-copy{ padding:26px 32px 22px; }
+  .timeline-modal-year{ color:var(--gold); font-size:13px; margin-bottom:8px; }
+  .timeline-modal-title{ font-size:26px; margin-bottom:10px; }
+  .timeline-modal-desc{ color:var(--dim); line-height:1.6; }
+  .timeline-modal-nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 32px 24px;
+  }
+  .timeline-modal-nav button{
+    border:1px solid var(--line); background:transparent; color:var(--paper);
+    border-radius:999px; padding:8px 14px; cursor:pointer;
+  }
+  .timeline-modal-nav button:disabled{ opacity:.35; cursor:not-allowed; }
+  .timeline-modal-count{ color:var(--dim); font-size:12px; }
+
+  .journey-teaser{
+    margin-top:34px;
+  }
+  .journey-years{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    align-items:center;
+    position:relative;
+  }
+  .journey-years::before{
+    content:''; position:absolute; left:0; right:0; top:7px;
+    height:1px; background:var(--line);
+  }
+  .journey-year{
+    position:relative;
+    padding-top:24px;
+    color:var(--dim);
+    font-size:12px;
+  }
+  .journey-year::before{
+    content:''; position:absolute; top:0; left:0;
+    width:15px; height:15px; border-radius:50%;
+    background:var(--ink); border:1px solid var(--gold);
+  }
+  .journey-year:last-child{text-align:right;}
+  .journey-year:last-child::before{left:auto; right:0;}
+  .journey-year:nth-child(2),.journey-year:nth-child(3){text-align:center;}
+  .journey-year:nth-child(2)::before,.journey-year:nth-child(3)::before{left:50%; transform:translateX(-50%);}
+  .journey-scroll{
+    display:flex; align-items:center; gap:10px;
+    margin-top:54px; color:var(--dim); font-size:12px;
+  }
+  .journey-scroll-line{
+    width:54px; height:1px; background:var(--gold);
+  }
+  .journey-scroll-arrow{ color:var(--gold); font-size:16px; }
 
   /* BISNIS — carousel full-bleed, drag to scroll */
   .biz-carousel{
-    display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
-    margin:0 -32px; padding:0 32px 8px;
+    display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory;
+    margin:0 -20px; padding:0 20px 4px;
     cursor:grab; user-select:none;
     scrollbar-width:none;
   }
@@ -153,8 +232,8 @@
   .biz-carousel.dragging{ cursor:grabbing; scroll-snap-type:none; }
   .biz-slide{
     position:relative; flex:0 0 auto;
-    width:min(78vw, 480px); aspect-ratio:3/4;
-    border-radius:20px; overflow:hidden; scroll-snap-align:start;
+    width:min(48vw, 280px); aspect-ratio:5/6;
+    border-radius:12px; overflow:hidden; scroll-snap-align:start;
     background:linear-gradient(165deg, #22262a, #0c0d0f);
     border:1px solid rgba(238,235,227,0.16);
   }
@@ -170,22 +249,42 @@
     background:linear-gradient(0deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.1) 45%, transparent 70%);
   }
   .biz-overlay{
-    position:absolute; left:0; right:0; bottom:0; padding:26px; z-index:2;
+    position:absolute; left:0; right:0; bottom:0; padding:16px; z-index:2;
   }
   .biz-name{
     font-family:'Anton', sans-serif; text-transform:uppercase;
-    font-size:clamp(26px, 3.4vw, 36px); letter-spacing:0.01em; margin-bottom:8px;
+    font-size:clamp(19px, 2.2vw, 24px); letter-spacing:0.01em; margin-bottom:5px;
   }
-  .biz-def{ font-size:13.5px; color:var(--dim); max-width:340px; line-height:1.5; }
+  .biz-def{ font-size:11.5px; color:var(--dim); max-width:260px; line-height:1.35; }
   .biz-cta{
-    display:inline-flex; align-items:center; gap:8px; margin-top:18px;
-    padding:10px 20px; font-size:13px; color:var(--paper);
+    display:inline-flex; align-items:center; gap:5px; margin-top:10px;
+    padding:7px 12px; font-size:11px; color:var(--paper);
     border:1px solid rgba(238,235,227,0.45); border-radius:100px;
     background:rgba(238,235,227,0.06); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
     transition:border-color .3s ease, color .3s ease, background .3s ease;
   }
   .biz-cta:hover{ border-color:var(--gold); color:var(--gold); background:rgba(198,161,91,0.12); }
-  .biz-hint{ font-size:12px; color:var(--dim); margin-top:18px; }
+  #bisnis{ padding-bottom:24px; }
+  .biz-hint{ font-size:11px; color:var(--dim); margin-top:26px; }
+  .biz-social{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+  }
+  .biz-social a{
+    width:38px;
+    height:38px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid var(--line);
+    border-radius:50%;
+    color:var(--paper);
+    transition:color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .biz-social a:hover{ color:var(--gold); border-color:var(--gold); transform:translateY(-2px); }
+  .biz-social svg{ width:18px; height:18px; fill:currentColor; }
 
   /* MISI */
   .mission{ text-align:left; }
@@ -202,14 +301,14 @@
   blockquote span{ display:block; margin-top:16px; font-family:'Inter',sans-serif; font-size:14px; color:var(--dim); }
 
   /* FOOTER */
-  footer{ border-top:1px solid var(--line); padding:100px 0 0; }
+  footer{ border-top:none; padding:0; }
   .foot-cta{
     font-family:Arial, Helvetica, sans-serif; font-weight:700; font-size:clamp(32px, 5vw, 58px);
     max-width:680px; margin-bottom:64px;
   }
   .foot-cta a{ color:var(--gold); border-bottom:1px solid var(--gold); }
   .foot-grid{
-    display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:32px;
+    display:grid; grid-template-columns:1fr; gap:48px;
     padding-bottom:56px;
   }
   .foot-col-title{ font-size:13px; color:var(--dim); margin-bottom:16px; }
@@ -218,6 +317,22 @@
   .foot-list{ display:flex; flex-direction:column; gap:12px; }
   .foot-list a{ font-size:15px; color:var(--paper); }
   .foot-list a:hover{ color:var(--gold); }
+  .social-list{
+    display:flex; flex-direction:row; flex-wrap:wrap; gap:10px;
+  }
+  .social-list a{
+    width:44px;
+    height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid var(--line);
+    border-radius:50%;
+    color:var(--paper);
+    transition:color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .social-list a:hover{ color:var(--gold); border-color:var(--gold); transform:translateY(-2px); }
+  .social-list svg{ width:20px; height:20px; fill:currentColor; }
   .foot-bottom{
     display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
     padding:24px 0; border-top:1px solid var(--line);
@@ -226,8 +341,23 @@
 
   @media (max-width:760px){
     .about{ grid-template-columns:1fr; }
-    .tl-item{ grid-template-columns:1fr; gap:14px; }
+    .journey-teaser{margin-top:28px;}
+    .journey-scroll{margin-top:42px;}
+    .timeline-modal{ padding:12px; }
+    .timeline-modal-photo{ height:230px; }
+    .timeline-modal-copy{ padding:22px 20px 18px; }
+    .timeline-modal-title{ font-size:22px; }
+    .timeline-modal-nav{ padding:0 20px 20px; }
+    .tl-item{ grid-template-columns:38px 1fr; gap:14px; align-items:start; padding:22px 0; }
+    .tl-photo{ grid-column:2; }
+    .tl-item > div:last-child{ grid-column:2; }
     .tl-photo{ width:100%; max-width:100%; aspect-ratio:16/10; }
+    .biz-carousel{ margin:0 -20px; padding-left:20px; padding-right:20px; gap:8px; }
+    .biz-slide{ width:min(68vw, 250px); aspect-ratio:5/6; }
+    .biz-overlay{ padding:14px; }
+    .biz-name{ font-size:19px; }
+    .biz-def{ font-size:11px; }
+    .biz-cta{ padding:6px 10px; font-size:10.5px; margin-top:8px; }
     .foot-grid{ grid-template-columns:1fr; gap:40px; }
     nav{ padding:18px 16px; }
     .nav-pill{ gap:14px; padding:9px 10px 9px 16px; font-size:12.5px; }
@@ -302,73 +432,12 @@
     </div>
   </section>
 
-  <!-- PERJALANAN -->
-  <section class="section" id="perjalanan">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <h2>Awal Mulai</h2>
-        
-      </div>
-      <div class="timeline">
-        <div class="tl-item" data-reveal>
-          <span class="tl-num">01</span>
-          <div class="tl-photo shine">
-            <img src="aset\15.jpeg" alt="Perjalanan Denis Bergkam di bidang sport" onerror="this.style.display='none'">
-            <div class="tl-photo-ph"></div>
-          </div>
-          <div>
-            <div class="tl-year-big">2021</div>
-            <h3 class="tl-title">Sport</h3>
-            <p class="tl-desc">Gagal tes pertama dan membanting setir untuk fokus pada hal baru.</p>
-          </div>
-        </div>
-        <div class="tl-item" data-reveal>
-          <span class="tl-num">02</span>
-          <div class="tl-photo shine">
-            <img src="aset\25.jpeg" alt="Perusahaan export Denis Bergkam" onerror="this.style.display='none'">
-            <div class="tl-photo-ph"></div>
-          </div>
-          <div>
-            <div class="tl-year-big">2022</div>
-            <h3 class="tl-title">Export</h3>
-            <p class="tl-desc">Membangun perusahaan export untuk produk komoditas di Indonesia.</p>
-          </div>
-        </div>
-        <div class="tl-item" data-reveal>
-          <span class="tl-num">03</span>
-          <div class="tl-photo shine">
-            <img src="aset/3.jpeg" alt="Denis Bergkam pada perjalanan Number Six dan One Percent Class">
-          </div>
-          <div>
-            <div class="tl-year-big">2024</div>
-            <h3 class="tl-title">Number Six & One Percent Class</h3>
-            <p class="tl-desc">Membangun industri olaharaga lari modern yang menyesuaikan dengan trend 5 tahun kedepan. Membangun sistem edukasi positif bagi mereka yang sedang memulai.</p>
-          </div>
-        </div>
-        <div class="tl-item" data-reveal>
-          <span class="tl-num">04</span>
-          <div class="tl-photo shine">
-            <img src="aset/claisrox-haylen.jpg" alt="Claisrox dan Haylen" onerror="this.style.display='none'">
-            <div class="tl-photo-ph">Claisrox & Haylen</div>
-          </div>
-          <div>
-            <div class="tl-year-big">2026</div>
-            <h3 class="tl-title">Claisrox & Haylen</h3>
-            <p class="tl-desc">Membangun brand di industri chemical kebersihan kendaraan dan rumah. Membangun kelas renang modern untuk menciptakan lingkungan positif pada anak-anak.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- BISNIS -->
   <section class="section" id="bisnis">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2>Build<br></h2>
-        
       </div>
-
       <div class="biz-carousel" id="bizCarousel" data-reveal>
         <div class="biz-slide shine">
           <img src="aset\12.png" alt="Number Six" onerror="this.style.display='none'">
@@ -376,7 +445,7 @@
           <div class="biz-overlay">
             <div class="biz-name">Number Six</div>
             <div class="biz-def">Professional Running Training</div>
-          <a class="biz-cta" href="https://n6sport.id" target="_blank" rel="noopener noreferrer">Lihat Selengkapnya ›</a>
+            <a class="biz-cta" href="https://n6sport.id" target="_blank" rel="noopener noreferrer">Lihat Selengkapnya ›</a>
           </div>
         </div>
         <div class="biz-slide shine">
@@ -385,7 +454,7 @@
           <div class="biz-overlay">
             <div class="biz-name">One Percent Class</div>
             <div class="biz-def">Education and Lifestyle</div>
-          <a class="biz-cta" href="https://onepercentclass.id" target="_blank" rel="noopener noreferrer">Lihat Selengkapnya ›</a>
+            <a class="biz-cta" href="https://onepercentclass.id" target="_blank" rel="noopener noreferrer">Lihat Selengkapnya ›</a>
           </div>
         </div>
         <div class="biz-slide shine">
@@ -394,7 +463,7 @@
           <div class="biz-overlay">
             <div class="biz-name">Claisrox</div>
             <div class="biz-def">Profesional Vehicle Care Solution.</div>
-          <a class="biz-cta" href="https://claisrox.com" target="_blank" rel="noopener noreferrer">Lihat Selengkapnya ›</a>
+            <a class="biz-cta" href="https://claisrox.com" target="_blank" rel="noopener noreferrer">Lihat Selengkapnya ›</a>
           </div>
         </div>
         <div class="biz-slide shine">
@@ -403,67 +472,97 @@
           <div class="biz-overlay">
             <div class="biz-name">Haylen</div>
             <div class="biz-def">Swimming School</div>
-          <a class="biz-cta" href="https://haylen.id" target="_blank" rel="noopener noreferrer">Lihat Selengkapnya ›</a>
+            <a class="biz-cta" href="https://haylen.id" target="_blank" rel="noopener noreferrer">Lihat Selengkapnya ›</a>
           </div>
         </div>
       </div>
       <div class="biz-hint">Geser untuk melihat →</div>
+      <div class="biz-social" aria-label="Terhubung">
+        <a href="https://www.instagram.com/denisbergkam_?stkn=emQybWlhd3V2aDRq" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.35a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@denisbergkam?_r=1&_t=ZS-99VHOXo6Htl" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 2c.3 2.2 1.5 3.7 3.7 4v3.1a7.4 7.4 0 0 1-3.7-1v7.1a6.1 6.1 0 1 1-5.2-6v3.2a3 3 0 1 0 2 2.8V2h3.2Z"/></svg>
+        </a>
+        <a href="https://youtube.com/@denisbergkam?si=t7hrFzcIYzwt8XU0" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8A3 3 0 0 0 2.6 20c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.2A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L16 12l-6.4 3.6Z"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- MISI -->
-  <section class="section mission" id="misi">
+  <!-- PERJALANAN -->
+  <section class="section" id="perjalanan">
     <div class="wrap">
-      <!-- <div class="section-head" data-reveal>
-        <h2>Misi saya.</h2>
+      <div class="section-head" data-reveal>
+        <h2>Awal Mulai</h2>
+
       </div>
-      <p class="mission-lead" data-reveal>[Tulis pandangan Anda tentang tujuan besar di balik bisnis-bisnis ini — misalnya tentang <b>dampak sosial</b>, lapangan kerja, atau nilai yang ingin Anda wariskan.]</p> -->
-      <div class="mission-stats" data-reveal>
-        <div>
-          <div class="stat-num"></div>
-          
+      <div class="journey-teaser" data-reveal>
+        <div class="journey-years" aria-label="2021 sampai 2026">
+          <span class="journey-year">2021</span>
+          <span class="journey-year">2022</span>
+          <span class="journey-year">2024</span>
+          <span class="journey-year">2026</span>
         </div>
-        <div>
-          
-          
+        <div class="journey-scroll">
+          <span class="journey-scroll-line"></span>
+          <span>Gulir ke bawah untuk membuka perjalanan</span>
+          <span class="journey-scroll-arrow">↓</span>
         </div>
       </div>
-      <blockquote data-reveal>
-        Fokus dan pastikan untuk memainkan setiap kartu dengan benar.
-        <span>— Denis Bergkam</span>
-      </blockquote>
     </div>
   </section>
 
 </main>
 
+<div class="timeline-modal" id="timelineModal" role="dialog" aria-modal="true" aria-label="Perjalanan Awal Mulai">
+  <div class="timeline-modal-box">
+    <button class="timeline-modal-close" type="button" aria-label="Tutup">×</button>
+    <div class="timeline-modal-track" id="timelineTrack">
+      <article class="timeline-modal-slide">
+        <img class="timeline-modal-photo" src="aset\15.jpeg" alt="Perjalanan Denis Bergkam di bidang sport">
+        <div class="timeline-modal-copy">
+          <div class="timeline-modal-year">2021</div>
+          <h3 class="timeline-modal-title">Sport</h3>
+          <p class="timeline-modal-desc">Gagal tes pertama dan membanting setir untuk fokus pada hal baru.</p>
+        </div>
+      </article>
+      <article class="timeline-modal-slide">
+        <img class="timeline-modal-photo" src="aset\25.jpeg" alt="Perusahaan export Denis Bergkam">
+        <div class="timeline-modal-copy">
+          <div class="timeline-modal-year">2022</div>
+          <h3 class="timeline-modal-title">Export</h3>
+          <p class="timeline-modal-desc">Membangun perusahaan export untuk produk komoditas di Indonesia.</p>
+        </div>
+      </article>
+      <article class="timeline-modal-slide">
+        <img class="timeline-modal-photo" src="aset/3.jpeg" alt="Denis Bergkam pada perjalanan Number Six dan One Percent Class">
+        <div class="timeline-modal-copy">
+          <div class="timeline-modal-year">2024</div>
+          <h3 class="timeline-modal-title">Number Six &amp; One Percent Class</h3>
+          <p class="timeline-modal-desc">Membangun industri olaharaga lari modern yang menyesuaikan dengan trend 5 tahun kedepan. Membangun sistem edukasi positif bagi mereka yang sedang memulai.</p>
+        </div>
+      </article>
+      <article class="timeline-modal-slide">
+        <img class="timeline-modal-photo" src="aset/claisrox-haylen.jpg" alt="Claisrox dan Haylen">
+        <div class="timeline-modal-copy">
+          <div class="timeline-modal-year">2026</div>
+          <h3 class="timeline-modal-title">Claisrox &amp; Haylen</h3>
+          <p class="timeline-modal-desc">Membangun brand di industri chemical kebersihan kendaraan dan rumah. Membangun kelas renang modern untuk menciptakan lingkungan positif pada anak-anak.</p>
+        </div>
+      </article>
+    </div>
+    <div class="timeline-modal-nav">
+      <button type="button" id="timelinePrev">← Sebelumnya</button>
+      <span class="timeline-modal-count" id="timelineCount">1 / 4</span>
+      <button type="button" id="timelineNext">Berikutnya →</button>
+    </div>
+  </div>
+</div>
+
 <footer id="kontak">
   <div class="wrap">
-    
-    <div class="foot-grid">
-      <div>
-        <div class="foot-name">Denis Bergkam</div>
-        <p class="foot-desc">A good things never come easy.</p>
-      </div>
-      <div>
-        <div class="foot-col-title">Build</div>
-        <div class="foot-list">
-          <a href="#bisnis">Number Six</a>
-          <a href="#bisnis">One Percent Class</a>
-          <a href="#bisnis">Claisrox</a>
-          <a href="#bisnis">Haylen</a>
-        </div>
-      </div>
-      <div>
-        <div class="foot-col-title">Terhubung</div>
-        <div class="foot-list">
-          <a href="https://www.instagram.com/denisbergkam_?stkn=emQybWlhd3V2aDRq">Instagram</a>
-          <a href="https://www.tiktok.com/@denisbergkam?_r=1&_t=ZS-99VHOXo6Htl">Tiktok</a>
-          <a href="https://youtube.com/@denisbergkam?si=t7hrFzcIYzwt8XU0">YouTube</a>
-          <!-- <a href="#">WhatsApp</a> -->
-        </div>
-      </div>
-    </div>
     <div class="foot-bottom">
       <span>© 2026 Denis Bergkam. All right reserved.</span>
       <span>Indonesia</span>
@@ -523,6 +622,84 @@
   document.querySelectorAll('.biz-cta').forEach(btn=>{
     btn.addEventListener('pointerdown', (e)=> e.stopPropagation());
   });
+
+  // Timeline popup dengan slide yang dapat digeser
+  const timelineModal = document.getElementById('timelineModal');
+  const timelineTrack = document.getElementById('timelineTrack');
+  const timelineSlides = [...timelineTrack.querySelectorAll('.timeline-modal-slide')];
+  const timelinePrev = document.getElementById('timelinePrev');
+  const timelineNext = document.getElementById('timelineNext');
+  const timelineCount = document.getElementById('timelineCount');
+  let timelineIndex = 0;
+
+  function updateTimelineNav(){
+    timelineIndex = Math.round(timelineTrack.scrollLeft / timelineTrack.clientWidth);
+    timelineIndex = Math.max(0, Math.min(timelineSlides.length - 1, timelineIndex));
+    timelineCount.textContent = (timelineIndex + 1) + ' / ' + timelineSlides.length;
+    timelinePrev.disabled = timelineIndex === 0;
+    timelineNext.disabled = timelineIndex === timelineSlides.length - 1;
+  }
+
+  function goToTimeline(index){
+    timelineIndex = Math.max(0, Math.min(timelineSlides.length - 1, index));
+    timelineCount.textContent = (timelineIndex + 1) + ' / ' + timelineSlides.length;
+    timelinePrev.disabled = timelineIndex === 0;
+    timelineNext.disabled = timelineIndex === timelineSlides.length - 1;
+    timelineTrack.scrollTo({ left: timelineTrack.clientWidth * timelineIndex, behavior:'smooth' });
+  }
+
+  function openTimeline(index){
+    timelineModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(()=> goToTimeline(index));
+  }
+
+  function closeTimeline(){
+    timelineModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelector('.timeline-modal-close').addEventListener('click', closeTimeline);
+  timelineModal.addEventListener('click', (e)=>{ if(e.target === timelineModal) closeTimeline(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeTimeline(); });
+  timelinePrev.addEventListener('click', ()=> goToTimeline(timelineIndex - 1));
+  timelineNext.addEventListener('click', ()=> goToTimeline(timelineIndex + 1));
+  timelineTrack.addEventListener('scroll', ()=> requestAnimationFrame(updateTimelineNav), { passive:true });
+
+  let timelineDown = false;
+  let timelineStartX = 0;
+  let timelineStartScroll = 0;
+  timelineTrack.addEventListener('pointerdown', (e)=>{
+    timelineDown = true;
+    timelineStartX = e.clientX;
+    timelineStartScroll = timelineTrack.scrollLeft;
+    timelineTrack.classList.add('dragging');
+    timelineTrack.setPointerCapture(e.pointerId);
+  });
+  timelineTrack.addEventListener('pointermove', (e)=>{
+    if(!timelineDown) return;
+    timelineTrack.scrollLeft = timelineStartScroll - (e.clientX - timelineStartX);
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>{
+    timelineTrack.addEventListener(ev, ()=>{
+      timelineDown = false;
+      timelineTrack.classList.remove('dragging');
+      goToTimeline(Math.round(timelineTrack.scrollLeft / timelineTrack.clientWidth));
+    });
+  });
+
+  let timelineAutoOpened = false;
+  function checkTimelineAtPageBottom(){
+    if(timelineAutoOpened) return;
+    const bottomGap = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+    if(bottomGap <= 4){
+      timelineAutoOpened = true;
+      openTimeline(0);
+    }
+  }
+  window.addEventListener('scroll', checkTimelineAtPageBottom, { passive:true });
+  window.addEventListener('resize', checkTimelineAtPageBottom);
+  checkTimelineAtPageBottom();
 </script>
 
 </body>
